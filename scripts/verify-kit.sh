@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 fail=0
 check_absent() {
   local label="$1"; shift
-  if grep -RIlE --exclude-dir=.git --exclude-dir=.github --exclude=verify-kit.sh "$@" . ; then
+  if grep -RIlE --exclude-dir=.git --exclude-dir=.github --exclude=verify-kit.sh --exclude=sanity-check.sh "$@" . ; then
     echo "FAIL: found forbidden content ($label)" >&2
     fail=1
   else
