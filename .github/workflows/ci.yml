@@ -45,4 +45,4 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m py_compile kiosk/kiosk_overlay.py kiosk/kiosk_button.py kiosk/kiosk_repaint.py kiosk/rest_server.py kiosk/mouse_touch_inputs.py kiosk/rootfs/opt/kiosk-config/kiosk_button.py kiosk/rootfs/opt/kiosk-config/kiosk_repaint.py
+          python3 -m py_compile kiosk/kiosk_overlay.py kiosk/rest_server.py kiosk/mouse_touch_inputs.py kiosk/rootfs/opt/kiosk-config/kiosk_button.py kiosk/rootfs/opt/kiosk-config/kiosk_repaint.py
