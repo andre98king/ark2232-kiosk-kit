@@ -21,6 +21,13 @@ Ambiente: **Advantech ARK-2232** (x86-64, SSD 64 GB, touch eGalax, display 1024�
 - [x] Touch e calibrazione eGalax funzionanti
 - [x] Riavvio completo: sessione Chromium persistente, kiosk già loggato sulla dashboard, nessun errore di connessione
 
+## Sanity check automatico (`scripts/sanity-check.sh`)
+
+- Esito: **PASS=59, FAIL=0, WARN=1** (l'unico WARN era Terminal & SSH ancora attivo per il debug)
+- Verificati: HAOS 18.4 / Core 2026.12.3, `ha core check`, add-on `f53746c5_haoskiosk` 1.4.0 started, opzioni add-on (URL locale, dashboard, Chromium, dark mode, sidebar, calibrazione eGalax, nessuna credenziale), repository GitHub presente, assenza vecchio Luakit, configurazione/automazione/dashboard/risorsa slider, assenza custom components/HACS/integrazioni dispositivo personali, file persistiti pulsante/Onboard/modulo evdev, log Onboard pronto e pulsante avviato, endpoint HTTP 200, onboarding completato, Chromium/REST server/wait_for_ha nei log
+- I due `media_player` Cast rilevati durante il test sono dispositivi della LAN di laboratorio scoperti automaticamente da HA (zeroconf), non fanno parte del kit
+- **Terminal & SSH disabilitato a fine debug**: add-on fermato, `boot: manual`, `authorized_keys` e password rimossi; porta 22 chiusa
+
 ## Note
 
 - L'unità di test contiene l'account creato durante il test: per un cliente reale partire da HAOS vergine e far creare l'account al cliente.
