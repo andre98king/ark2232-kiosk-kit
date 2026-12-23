@@ -146,10 +146,24 @@ else
   warn "core.config_entries non trovato"
 fi
 if [ -f "$HA_CONFIG/.storage/core.entity_registry" ]; then
-  if grep -qiE 'cameretta|soggiorno|luce_principale|Addressable|bhotthor|bf9a164a03d4241328i2c4' "$HA_CONFIG/.storage/core.entity_registry"; then
-    bad "riferimenti personali nel entity registry"
+  if jq -e '.data.entities[]? | select(.platform == "flux_led" or .platform == "localtuya" or .platform == "hon")' "$HA_CONFIG/.storage/core.entity_registry" >/dev/null 2>&1; then
+    bad "entità di integrazioni dispositivo personali nel entity registry"
+  elif grep -qiE 'bf9a164a03d4241328i2c4|bhotthor|addressable_v2' "$HA_CONFIG/.storage/core.entity_registry"; then
+    bad "identificativi dispositivo personali nel entity registry"
   else
-    ok "entity registry senza riferimenti personali"
+    ok "entity registry senza integrazioni/identificativi personali del kit"
+  fi
+fi
+if [ -f "$HA_CONFIG/.storage/core.device_registry" ]; then
+  if jq -e '.data.devices[]? | select(any(.identifiers[]?; .[0] == "flux_led" or .[0] == "localtuya" or .[0] == "hon"))' "$HA_CONFIG/.storage/core.device_registry" >/dev/null 2>&1; then
+    bad "dispositivi di integrazioni personali nel device registry"
+  else
+    ok "device registry senza dispositivi di integrazioni personali"
+  fi
+  if jq -e '.data.deleted_devices[]? | select(any(.identifiers[]?; .[0] == "flux_led" or .[0] == "localtuya" or .[0] == "hon"))' "$HA_CONFIG/.storage/core.device_registry" >/dev/null 2>&1; then
+    bad "residui di dispositivi personali (deleted_devices) nel device registry"
+  else
+    ok "nessun residuo di dispositivi personali in deleted_devices"
   fi
 fi
 for f in "$HA_CONFIG/configuration.yaml" "$HA_CONFIG/automations.yaml" "$HA_CONFIG/.storage/core.config_entries"; do
