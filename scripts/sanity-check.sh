@@ -29,8 +29,8 @@ command -v jq >/dev/null 2>&1 || { echo "ERROR: jq non trovato"; exit 2; }
 [ -n "${SUPERVISOR_TOKEN:-}" ] || { echo "ERROR: SUPERVISOR_TOKEN mancante"; exit 2; }
 
 section "1. Sistema HAOS / Core"
-OS_VER="$(ha os info 2>/dev/null | awk '/^version:/{print $2; exit}')"
-CORE_VER="$(ha core info 2>/dev/null | awk '/^version:/{print $2; exit}')"
+OS_VER="$(ha os info 2>/dev/null | awk '/^version:/{print $2; exit}' | tr -d '"')"
+CORE_VER="$(ha core info 2>/dev/null | awk '/^version:/{print $2; exit}' | tr -d '"')"
 [ -n "$OS_VER" ] && ok "HAOS version: $OS_VER" || warn "versione HAOS non rilevata"
 [ -n "$CORE_VER" ] && ok "Core version: $CORE_VER" || warn "versione Core non rilevata"
 [ "$OS_VER" = "18.4" ] && ok "HAOS baseline 18.4" || warn "HAOS diverso dalla baseline testata (18.4): $OS_VER"
