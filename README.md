@@ -60,4 +60,4 @@ L'immagine add-on deve essere **pubblica** su GHCR (Settings del package → Cha
 5. Il kiosk si avvia e mostra il login di Home Assistant: accedere una volta con l'account del cliente (Keep me logged in). La sessione resta nel profilo persistente.
 6. A fine debug, fermare/disabilitare Terminal & SSH e rimuovere la chiave temporanea.
 
-Dettagli e checklist: [docs/RUNBOOK.md](docs/RUNBOOK.md).
+Dettagli e checklist: [docs/RUNBOOK.md](docs/RUNBOOK.md). Esito ultimo test su ARK reale: [docs/TEST-REPORT.md](docs/TEST-REPORT.md).
