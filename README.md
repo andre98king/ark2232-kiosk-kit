@@ -37,7 +37,7 @@ docs/RUNBOOK.md          # procedura operativa e checklist
 
 ## Prima di pubblicare
 
-Sostituire `REPLACE_GITHUB_OWNER` con l'owner/org GitHub reale in:
+Owner GitHub configurato: `andre98king` (repo `ark2232-kiosk-kit`). Se cambi owner, aggiorna:
 
 - `kiosk/config.yaml` (`url`, `image`)
 - `repository.yaml` (`url`)

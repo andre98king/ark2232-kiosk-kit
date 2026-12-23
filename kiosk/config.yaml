@@ -3,7 +3,7 @@ description: |
   Chromium kiosk for Advantech ARK-2232: dark mode, hidden sidebar, eGalax touch calibration, Onboard floating keyboard. No Home Assistant credentials stored.
 version: "1.4.0"
 slug: haoskiosk
-url: https://github.com/REPLACE_GITHUB_OWNER/ark2232-kiosk-kit
+url: https://github.com/andre98king/ark2232-kiosk-kit
 arch:
 - amd64
 startup: application
@@ -123,4 +123,4 @@ translations:
 - en
 environment:
   DISPLAY: :0
-image: ghcr.io/REPLACE_GITHUB_OWNER/ark2232-kiosk
+image: ghcr.io/andre98king/ark2232-kiosk
