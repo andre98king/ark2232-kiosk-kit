@@ -1,0 +1,26 @@
+[/]
+layout='/usr/share/onboard/layouts/Small.onboard'
+schema-version='2.3'
+start-minimized=true
+system-theme-associations={'HighContrast': 'HighContrast', 'HighContrastInverse': 'HighContrastInverse', 'LowContrast': 'LowContrast', 'ContrastHighInverse': 'HighContrastInverse', 'Default': ''}
+theme='/usr/share/onboard/themes/Blackboard.theme'
+use-system-defaults=false
+
+[auto-show]
+enabled=false
+tablet-mode-detection-enabled=false
+
+[keyboard]
+show-click-buttons=true
+
+[theme-settings]
+color-scheme='/usr/share/onboard/themes/Charcoal.colors'
+
+[window]
+force-to-top=true
+
+[window/landscape]
+height=256
+width=768
+x=128
+y=512

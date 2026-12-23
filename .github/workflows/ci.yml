@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Forbidden content / secret scan
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/verify-kit.sh
+
+      - name: Validate YAML syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob, sys, yaml
+          files = glob.glob('**/*.yaml', recursive=True) + glob.glob('**/*.yml', recursive=True)
+          for f in sorted(set(files)):
+              with open(f, encoding='utf-8') as fh:
+                  yaml.safe_load(fh)
+              print('OK', f)
+          PY
+
+      - name: ShellCheck
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq shellcheck
+          shellcheck -x provision/bootstrap.sh scripts/verify-kit.sh
+
+      - name: Python compile check
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile kiosk/kiosk_overlay.py kiosk/kiosk_button.py kiosk/kiosk_repaint.py kiosk/rest_server.py kiosk/mouse_touch_inputs.py kiosk/rootfs/opt/kiosk-config/kiosk_button.py kiosk/rootfs/opt/kiosk-config/kiosk_repaint.py

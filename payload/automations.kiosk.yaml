@@ -1,0 +1,14 @@
+- id: kiosk_keyboard_ensure
+  alias: Kiosk - pulsante tastiera flottante
+  description: Mantiene attivo il pulsante flottante della tastiera nel kiosk
+  triggers:
+  - trigger: homeassistant
+    event: start
+  - trigger: time_pattern
+    minutes: "/5"
+  conditions: []
+  actions:
+  - delay: "00:00:20"
+  - action: rest_command.kiosk_keyboard_ensure
+    continue_on_error: true
+  mode: single

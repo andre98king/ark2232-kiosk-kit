@@ -1,0 +1,13 @@
+title: Casa
+views:
+  - title: Home
+    path: home
+    icon: mdi:home
+    cards:
+      - type: markdown
+        title: Casa
+        content: |
+          ## Benvenuto in Home Assistant
+
+          Il kiosk è pronto. Aggiungi le tue integrazioni e i tuoi dispositivi
+          da **Impostazioni → Dispositivi e servizi**.

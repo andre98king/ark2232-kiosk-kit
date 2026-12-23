@@ -1,0 +1,126 @@
+name: ARK-2232 Kiosk Chromium
+description: |
+  Chromium kiosk for Advantech ARK-2232: dark mode, hidden sidebar, eGalax touch calibration, Onboard floating keyboard. No Home Assistant credentials stored.
+version: "1.4.0"
+slug: haoskiosk
+url: https://github.com/REPLACE_GITHUB_OWNER/ark2232-kiosk-kit
+arch:
+- amd64
+startup: application
+host_network: true
+init: false
+ingress: true
+homeassistant_api: true
+auth_api: true
+audio: true
+usb: true
+ulimits:
+  nofile:
+    soft: 65536
+    hard: 65536
+devices:
+- /dev/dri/card0
+- /dev/dri/card1
+- /dev/dri/renderD128
+- /dev/input/event0
+- /dev/input/event1
+- /dev/input/event2
+- /dev/input/event3
+- /dev/input/event4
+- /dev/input/event5
+- /dev/input/event6
+- /dev/input/event7
+- /dev/input/event8
+- /dev/input/event9
+- /dev/input/event10
+- /dev/input/event11
+- /dev/input/event12
+- /dev/input/event13
+- /dev/input/event14
+- /dev/input/event15
+- /dev/input/event16
+- /dev/input/event17
+- /dev/input/event18
+- /dev/input/event19
+- /dev/input/event20
+- /dev/input/event21
+- /dev/input/event22
+- /dev/input/event23
+- /dev/input/event24
+- /dev/input/event25
+map:
+- addon_config:rw
+- media:rw
+privileged:
+- SYS_ADMIN
+options:
+  ha_url: http://127.0.0.1
+  ha_dashboard: kiosk-main/home
+  browser: chromium
+  login_delay: 2.0
+  zoom_level: 100
+  browser_refresh: 600
+  screen_timeout: 0
+  output_number: 1
+  dark_mode: true
+  ha_theme: ''
+  ha_sidebar: none
+  rotate_display: normal
+  map_touch_inputs: true
+  keyboard_layout: it
+  cursor_timeout: 5
+  onscreen_keyboard: false
+  save_onscreen_config: true
+  xorg_conf: "################################################################################\n# HAOS Kiosk Display - custom xorg.conf for eGalax absolute touchscreen\n################################################################################\nSection \"Files\"\n    ModulePath \"/usr/lib/xorg/modules,/config/modules\"\nEndSection\n\nSection \"ServerLayout\"\n    Identifier\t\t\"DefaultLayout\"\n    Screen         \t0  \"Screen0\" 0 0\nEndSection\n\nSection \"Device\"\n    Identifier\t\t\"Card0\"\n    Driver      \t\"modesetting\"\n    Option      \t\"DRI\" \"3\"\n    Option      \t\"kmsdev\" \"/dev/dri/card0\"\nEndSection\n\nSection \"Monitor\"\n    Identifier\t\t\"Monitor0\"\nEndSection\n\nSection \"Screen\"\n    Identifier\t\t\"Screen0\"\n    Device     \t\t\"Card0\"\n    Monitor    \t\t\"Monitor0\"\n    DefaultDepth \t24\nEndSection\n\n# eGalax touch controller reports absolute X/Y but is tagged as a touchpad.\n# Patched evdev module (in /config/modules/input) maps BTN_TOUCH to\
+    \ left click.\nSection \"InputClass\"\n    Identifier\t\t\"eGalax absolute touch via evdev\"\n    MatchProduct\t\"eGalax Inc. USB TouchController\"\n    MatchIsTouchpad\t\"on\"\n    Driver\t\t\"evdev\"\n    Option\t\t\"Mode\" \"Absolute\"\n    Option\t\t\"Calibration\" \"110 4025 75 3960\"\nEndSection\n\n# General libinput catchall for keyboards\nSection \"InputClass\"\n    Identifier\t\t\"libinput keyboard\"\n    MatchIsKeyboard \t\"on\"\n    Driver \t\t\"libinput\"\n    Option              \"GrabDevice\" \"true\"\nEndSection\n\n# General libinput catchall for mice and touchpads\nSection \"InputClass\"\n    Identifier\t\t\"libinput pointer\"\n    MatchIsPointer \t\"on\"\n    Driver \t\t\"libinput\"\n    Option \t\t\"Tapping\" \"on\"\n    Option \t\t\"NaturalScrolling\" \"true\"\nEndSection\n\n# General libinput catchall for touchscreens\nSection \"InputClass\"\n    Identifier\t\t\"libinput touchscreen\"\n    MatchIsTouchscreen\t\"on\"\n    Driver \t\t\"libinput\"\n    Option \t\t\"\
+    Tapping\" \"on\"\n    Option\t\t\"TappingDrag\" \"on\"\nEndSection\n"
+  xorg_append_replace: replace
+  audio_sink: auto
+  rest_ip: 127.0.0.1
+  rest_port: 8080
+  rest_bearer_token: ''
+  gestures:
+  - '"3_TOUCH_2_TAP":{"cmds":"kiosk.refresh_browser","msg":"Refresh Browser"}'
+  - '"3_TOUCH_3_TAP":{"cmds":"kiosk.toggle_audio","msg":"Toggle audio mute"}'
+  - '"3_TOUCH_4_TAP":{"cmds":"kiosk.screenshot","msg":"Save screenshot"}'
+  - '"3+_TOUCH_1_SWIPE_LEFT":{"cmds":"kiosk.forward","msg":"Go forward in the history browser"}'
+  - '"3+_TOUCH_1_SWIPE_RIGHT":{"cmds":"kiosk.back","msg":"Go back in the history browser"}'
+  - '"2_TOUCH_3_TAP":{"cmds":"kiosk.launch_url","msg":"Restore default dashboard: HA_URL/HA_DASHBOARD"}'
+  - '"2_TOUCH_4_TAP":{"cmds":[["kiosk.launch_url","www.google.com"]],"msg":"Open Google search"}'
+  command_whitelist: cat|date|dbus-send|echo|false|grep|head|ls|luakit|notify-send|ping|ping6|ps|pstree|sleep|tail|test|top|tree|true|xdotool|xset|/config/kiosk_keyboard.sh
+  vnc_server: ''
+  debug_mode: false
+schema:
+  ha_url: str
+  ha_dashboard: str?
+  browser: list(luakit|chromium)
+  login_delay: float(0,)
+  zoom_level: int(10,1000)
+  browser_refresh: int(0,)
+  screen_timeout: int(0,)
+  output_number: int(1,2)
+  dark_mode: bool
+  ha_theme: str?
+  ha_sidebar: list(full|narrow|none)
+  rotate_display: list(normal|left|right|inverted)
+  map_touch_inputs: bool
+  cursor_timeout: int
+  keyboard_layout: str
+  onscreen_keyboard: bool
+  save_onscreen_config: bool
+  xorg_conf: str?
+  xorg_append_replace: list(append|replace)
+  audio_sink: list(auto|hdmi|usb|none)
+  rest_ip: str
+  rest_port: int(1024,49151)
+  rest_bearer_token: password
+  gestures:
+  - str
+  command_whitelist: str
+  vnc_server: password
+  debug_mode: bool
+translations:
+- en
+environment:
+  DISPLAY: :0
+image: ghcr.io/REPLACE_GITHUB_OWNER/ark2232-kiosk

@@ -1,0 +1,24 @@
+
+# --- ark2232-kiosk-kit:begin ---
+# Managed by the ARK-2232 kiosk kit bootstrap script (idempotent).
+rest_command:
+  kiosk_keyboard_ensure:
+    url: "http://127.0.0.1:8080/run_command"
+    method: POST
+    content_type: "application/json"
+    payload: '{"cmd": "/config/kiosk_keyboard.sh ensure", "cmd_timeout": 10}'
+
+lovelace:
+  resource_mode: yaml
+  resources:
+    - url: /local/kiosk-touch-slider.js?v=13
+      type: module
+  dashboards:
+    kiosk-main:
+      mode: yaml
+      filename: kiosk-dashboard.yaml
+      title: Casa
+      icon: mdi:home
+      show_in_sidebar: false
+      require_admin: false
+# --- ark2232-kiosk-kit:end ---
